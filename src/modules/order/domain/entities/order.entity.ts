@@ -74,7 +74,9 @@ export class Order extends AggregateRoot {
     this.ensureIsDraft();
 
     // Quy tắc: sản phẩm trùng tên thì gộp số lượng
-    const existing = this._items.find((i) => i.productName === productName.trim());
+    const existing = this._items.find(
+      (i) => i.productName === productName.trim(),
+    );
     if (existing) {
       existing.increaseQuantity(quantity);
       return;

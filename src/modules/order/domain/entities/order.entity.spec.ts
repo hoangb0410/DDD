@@ -14,13 +14,16 @@ import {
  * không cần mock framework — chỉ là object thuần.
  */
 describe('Order Aggregate', () => {
-  const makeDraftOrder = () => Order.create(CustomerName.create('Nguyen Van A'));
+  const makeDraftOrder = () =>
+    Order.create(CustomerName.create('Nguyen Van A'));
 
   it('tạo mới luôn ở trạng thái DRAFT và phát event order.created', () => {
     const order = makeDraftOrder();
 
     expect(order.status).toBe(OrderStatus.DRAFT);
-    expect(order.domainEvents.map((e) => e.eventName)).toEqual(['order.created']);
+    expect(order.domainEvents.map((e) => e.eventName)).toEqual([
+      'order.created',
+    ]);
   });
 
   it('tính tổng tiền từ các items (derived value)', () => {
@@ -54,7 +57,9 @@ describe('Order Aggregate', () => {
     order.place();
 
     expect(order.status).toBe(OrderStatus.PLACED);
-    const placed = order.domainEvents.find((e) => e.eventName === 'order.placed');
+    const placed = order.domainEvents.find(
+      (e) => e.eventName === 'order.placed',
+    );
     expect(placed).toBeDefined();
   });
 

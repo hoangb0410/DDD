@@ -1,9 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { AggregateRoot } from '../domain/aggregate-root.base';
-import {
-  DomainEvent,
-  IDomainEventHandler,
-} from '../domain/domain-event.base';
+import { DomainEvent, IDomainEventHandler } from '../domain/domain-event.base';
 
 /**
  * Dispatcher đơn giản chạy in-process: phát domain events của một aggregate

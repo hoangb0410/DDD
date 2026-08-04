@@ -27,7 +27,10 @@ export class OrderItemResponseDto {
   @ApiProperty({ example: 2 })
   quantity: number;
 
-  @ApiProperty({ example: 3000000, description: 'Thành tiền = đơn giá × số lượng' })
+  @ApiProperty({
+    example: 3000000,
+    description: 'Thành tiền = đơn giá * số lượng',
+  })
   subTotal: number;
 }
 

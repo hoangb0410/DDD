@@ -64,7 +64,9 @@ export class OrderItem extends Entity {
   /** internal — chỉ Order gọi khi gộp item trùng tên sản phẩm */
   increaseQuantity(by: number): void {
     if (!Number.isInteger(by) || by < 1) {
-      throw new InvalidOrderItemException('Số lượng tăng phải là số nguyên dương');
+      throw new InvalidOrderItemException(
+        'Số lượng tăng phải là số nguyên dương',
+      );
     }
     this.props = { ...this.props, quantity: this.props.quantity + by };
   }

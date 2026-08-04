@@ -38,6 +38,8 @@ async function bootstrap() {
   const port = configService.get<number>('PORT', 3000);
 
   await app.listen(port);
-  Logger.log(`🚀 App: http://localhost:${port} — Swagger: http://localhost:${port}/docs`);
+  Logger.log(
+    `🚀 App: http://localhost:${port} — Swagger: http://localhost:${port}/docs`,
+  );
 }
 void bootstrap();
