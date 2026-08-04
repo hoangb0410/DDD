@@ -1,10 +1,5 @@
 import { Body, Controller, Get, HttpCode, Param, Post } from '@nestjs/common';
-import {
-  ApiOperation,
-  ApiParam,
-  ApiResponse,
-  ApiTags,
-} from '@nestjs/swagger';
+import { ApiOperation, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { CreateOrderUseCase } from '../application/use-cases/create-order.use-case';
 import { AddOrderItemUseCase } from '../application/use-cases/add-order-item.use-case';
 import { PlaceOrderUseCase } from '../application/use-cases/place-order.use-case';
@@ -41,10 +36,14 @@ export class OrderController {
   @Post()
   @ApiOperation({
     summary: 'Tạo đơn hàng mới',
-    description: 'Đơn hàng luôn bắt đầu ở trạng thái DRAFT. Phát domain event `order.created`.',
+    description:
+      'Đơn hàng luôn bắt đầu ở trạng thái DRAFT. Phát domain event `order.created`.',
   })
   @ApiResponse({ status: 201, type: OrderResponseDto })
-  @ApiResponse({ status: 422, description: 'Vi phạm quy tắc nghiệp vụ (ví dụ: tên khách hàng < 2 ký tự)' })
+  @ApiResponse({
+    status: 422,
+    description: 'Vi phạm quy tắc nghiệp vụ (ví dụ: tên khách hàng < 2 ký tự)',
+  })
   create(@Body() body: CreateOrderRequestDto): Promise<OrderResponseDto> {
     return this.createOrder.execute({ customerName: body.customerName });
   }
@@ -60,7 +59,10 @@ export class OrderController {
   @ApiParam({ name: 'id', description: 'Id đơn hàng (UUID)' })
   @ApiResponse({ status: 200, type: OrderResponseDto })
   @ApiResponse({ status: 404, description: 'Không tìm thấy đơn hàng' })
-  @ApiResponse({ status: 422, description: 'Đơn đã PLACED/CANCELLED, không sửa được' })
+  @ApiResponse({
+    status: 422,
+    description: 'Đơn đã PLACED/CANCELLED, không sửa được',
+  })
   addItem(
     @Param('id') id: string,
     @Body() body: AddOrderItemRequestDto,
@@ -79,7 +81,10 @@ export class OrderController {
   @ApiParam({ name: 'id', description: 'Id đơn hàng (UUID)' })
   @ApiResponse({ status: 200, type: OrderResponseDto })
   @ApiResponse({ status: 404, description: 'Không tìm thấy đơn hàng' })
-  @ApiResponse({ status: 422, description: 'Đơn rỗng, hoặc đã PLACED/CANCELLED' })
+  @ApiResponse({
+    status: 422,
+    description: 'Đơn rỗng, hoặc đã PLACED/CANCELLED',
+  })
   place(@Param('id') id: string): Promise<OrderResponseDto> {
     return this.placeOrder.execute(id);
   }

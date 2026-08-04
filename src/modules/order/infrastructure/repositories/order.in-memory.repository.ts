@@ -41,16 +41,18 @@ export class OrderInMemoryRepository implements OrderRepositoryPort {
   private readonly store = new Map<string, OrderRecord>();
 
   async save(order: Order): Promise<void> {
-    this.store.set(order.id, this.toRecord(order));
+    await Promise.resolve(this.store.set(order.id, this.toRecord(order)));
   }
 
   async findById(id: string): Promise<Order | null> {
     const record = this.store.get(id);
-    return record ? this.toDomain(record) : null;
+    return Promise.resolve(record ? this.toDomain(record) : null);
   }
 
-  async findAll(): Promise<Order[]> {
-    return [...this.store.values()].map((r) => this.toDomain(r));
+  findAll(): Promise<Order[]> {
+    return Promise.resolve(
+      [...this.store.values()].map((r) => this.toDomain(r)),
+    );
   }
 
   // ---------- MAPPERS: domain ↔ persistence ----------
